@@ -16,7 +16,7 @@ the repository root once, then use the scripts below from the root with
 | `dev`     | Start the development server at `http://localhost:4321/parade/`              |
 | `build`   | Build the static site into `web/dist/`                                       |
 | `preview` | Serve `web/dist/` at `http://localhost:4321/parade/` (same files as Pages)   |
-| `check`   | Type-check `.astro` and `.ts` files with `astro check`                       |
+| `check`   | Type-check `.astro` and `.ts` files with `tsc` (content mapper)              |
 | `format`  | Format `.astro` files with Prettier (see below)                              |
 | `screenshots:mask` | Pixelate and crop raw screenshots into `src/assets/screenshots/` (see below) |
 | `og:render` | Render the OGP images (`public/og-image.png`, `og-image-ja.png`) with Electron |
@@ -103,5 +103,7 @@ pnpm vitest run web
 
 - `src/styles/tokens.css` is a copy of the colour tokens in
   `src/renderer/App.css`. Update it by hand when the app's palette changes.
-- `web/` depends on TypeScript 6 because `astro check` does not support
-  TypeScript 7 yet. It is independent of the root's TypeScript version.
+- `check` runs `astro sync && tsc --noEmit --runExternalCode`. `.astro` files
+  are type-checked through `@astrojs/ts-content-mapper`, registered in
+  `contentMappers` of `tsconfig.json`. It requires TypeScript 7.1 or later, and
+  `--runExternalCode` is the opt-in that lets `tsc` run the mapper.

@@ -12,7 +12,7 @@
 - Astro は `base` (`/parade`) を開発サーバーでも付けるので、URL は公開時と同じ構成になる。`http://localhost:4321/` は 404 になるが正常
 - ポート 4321 は Astro の既定。アプリの開発サーバー (5173) とは衝突しない
 - 公開前は必ずビルドのプレビューで確認する。開発サーバーは画像最適化や `trailingSlash` の扱いが本番と異なり、`<Picture>` の出力やリンク末尾の `/` の問題を見落とす
-- `pnpm --filter parade-web check` (`astro check`) で型と `.astro` の検査も通す
+- `pnpm --filter parade-web check` (`astro sync` と `tsc --noEmit --runExternalCode`) で型と `.astro` の検査も通す
 
 ## リリース情報
 

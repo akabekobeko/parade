@@ -59,9 +59,9 @@ web/
 - `pnpm-workspace.yaml` に `packages: ["web"]` を追加し、`web/package.json` を workspace のパッケージにする。lockfile はルートの 1 つにまとまり、`pnpm install` 1 回で両方が入る。サイトの操作は `pnpm --filter parade-web <script>` で行う
 - `web/` の依存はルートの `package.json` に入れない。Astro は Electron アプリのビルドに無関係で、ルートに混ぜると `electron-builder` の対象判定や `pnpm-workspace.yaml` の `minimumReleaseAge` の管理が煩雑になる
 - biome はルートの設定がそのまま `web/` に及ぶ (`files.includes` が `**`)。`.astro` ファイルは biome の対象外なので、Astro 公式の VS Code 拡張または `prettier-plugin-astro` で整形する。lefthook の `glob` に `.astro` は含めない
-- `tsconfig.json` の project references には追加しない。`web/tsconfig.json` は Astro の `astro/tsconfigs/strict` を継承した独立の設定とし、`astro check` で検査する
+- `tsconfig.json` の project references には追加しない。`web/tsconfig.json` は Astro の `astro/tsconfigs/strict` を継承した独立の設定とし、`contentMappers` に `@astrojs/ts-content-mapper` を登録して `tsc --noEmit --runExternalCode` で検査する (TypeScript 7.1 以降が必要。事前に `astro sync` で型を生成する)
 - ルートの `README.md` に `web/` の項目を足し、`docs/README.md` からこの仕様書へリンクする
-- `ci.yml` に `astro check` と `astro build` を追加する (`paths` の条件で `web/**` 変更時だけ走らせる)
+- `ci.yml` に型検査 (`pnpm --filter parade-web check`) と `astro build` を追加する (`paths` の条件で `web/**` 変更時だけ走らせる)
 
 ## アプリのビルドへの影響
 
@@ -72,7 +72,7 @@ web/
 | `pnpm build` (Vite) | Main / Preload / Renderer の 3 つのビルドはそれぞれ `src/<process>/vite.config.ts` を明示し、Renderer は `root` を `src/renderer` に固定している。`web/` は入力にならない |
 | Tailwind のクラス検出 | `@tailwindcss/vite` はクラス名の走査範囲 (source detection の base) に Vite の `root` を使う。アプリの CSS は `src/renderer` 配下だけを走査するので、`web/` のクラスがアプリの CSS に混入しない |
 | `electron-builder` | `files` が `dist/**/*` だけ (パターンはプロジェクト ルート基準)。`web/` と `web/dist/` はパッケージに入らない |
-| `pnpm typecheck` | `tsc --build` の project references と `tsconfig.scripts.json` は `web/` を含まない。`web/tsconfig.json` は参照に加えず `astro check` で検査する |
+| `pnpm typecheck` | `tsc --build` の project references と `tsconfig.scripts.json` は `web/` を含まない。`web/tsconfig.json` は参照に加えず `web/` の `check` スクリプト (`tsc` + `@astrojs/ts-content-mapper`) で検査する |
 | `.gitignore` | `dist` のパターンは階層を問わず一致するので、`web/dist/` も無視される |
 | biome | ルート設定が `web/` にも及ぶ。整形規則の共有が目的なので意図どおり |
 

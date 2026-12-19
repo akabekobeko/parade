@@ -100,7 +100,7 @@ The official website (<https://akabekobeko.github.io/parade/>) lives in `web/` a
 pnpm --filter parade-web dev      # http://localhost:4321/parade/
 pnpm --filter parade-web build    # web/dist/
 pnpm --filter parade-web preview
-pnpm --filter parade-web check    # astro check
+pnpm --filter parade-web check    # astro sync + tsc (content mapper)
 pnpm --filter parade-web format   # Prettier for .astro files
 ```
 

@@ -8,23 +8,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "format": "prettier --write \"src/**/*.astro\"",
     "screenshots:mask": "node scripts/maskScreenshots.ts",
     "og:render": "node scripts/renderOgImages.ts"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/inter": "^5.3.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@fontsource-variable/inter": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.0",
-    "lucide-static": "^1.90.0",
-    "prettier": "^3.10.2",
+    "astro": "^7.5.2",
+    "lucide-static": "^1.94.0",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.0",
+    "typescript": "^7.1.2",
     "zod": "^4.6.7"
   }
 }
