@@ -9,11 +9,7 @@
 
 /** Lifecycle state exposed to the UI. */
 export type PlaybackState =
-  | "loading"
-  | "playing"
-  | "paused"
-  | "stopped"
-  | "error";
+  "loading" | "playing" | "paused" | "stopped" | "error";
 
 /** Error surfaced through the snapshot — never only `console.error`. */
 export type PlaybackError = {

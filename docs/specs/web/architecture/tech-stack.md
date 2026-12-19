@@ -15,7 +15,7 @@
 | 画像 | Astro 組み込みの `<Image>` / `<Picture>` (sharp) | スクリーンショットを WebP / AVIF へ変換し、幅ごとに出力する |
 | 多言語 | Astro 組み込みの i18n ルーティング | [多言語対応](i18n.md) |
 | サイトマップ | `@astrojs/sitemap` | `hreflang` の alternate も生成する |
-| 整形 / 検査 | biome (ルート設定)、`prettier-plugin-astro`、`astro check` | |
+| 整形 / 検査 | biome (ルート設定)、`prettier-plugin-astro`、`tsc` + `@astrojs/ts-content-mapper` | |
 
 ## Astro を選ぶ理由
 

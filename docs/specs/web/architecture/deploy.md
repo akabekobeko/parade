@@ -96,4 +96,4 @@ jobs:
 
 ## CI
 
-`ci.yml` に `web/**` の変更時だけ走る job を追加し、`astro check` (型検査) と `astro build` を実行し、`web/dist/` を成果物として保存します。ビルド時の API 呼び出しには `GITHUB_TOKEN` を渡します。fork からの PR では `secrets.GITHUB_TOKEN` が読み取り専用になりますが、公開リポジトリーの Releases の参照には十分です。
+`ci.yml` に `web/**` の変更時だけ走る job を追加し、型検査 (`pnpm --filter parade-web check`) と `astro build` を実行し、`web/dist/` を成果物として保存します。ビルド時の API 呼び出しには `GITHUB_TOKEN` を渡します。fork からの PR では `secrets.GITHUB_TOKEN` が読み取り専用になりますが、公開リポジトリーの Releases の参照には十分です。
