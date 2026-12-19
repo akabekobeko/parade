@@ -5,10 +5,7 @@ import type { IpcError } from "@mp/ipc";
  * they can act on, or anything else.
  */
 export type MusicBrainzErrorKind =
-  | "network"
-  | "timeout"
-  | "throttled"
-  | "other";
+  "network" | "timeout" | "throttled" | "other";
 
 /** An i18n key plus its parameters, resolved by the component's `t`. */
 export type MusicBrainzErrorKey = {
