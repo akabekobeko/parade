@@ -28,7 +28,7 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
-    "@akabeko/music-metadata-editor": "1.2.0",
+    "@akabeko/music-metadata-editor": "1.3.2",
     "@base-ui/react": "^1.10.0",
     "@biomejs/biome": "^2.6.12",
     "@electron/osx-sign": "1.3.3",
@@ -55,7 +55,7 @@
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   }
