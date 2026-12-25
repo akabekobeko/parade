@@ -6,4 +6,4 @@ allowBuilds:
   lefthook: true
   msw: true
 minimumReleaseAgeExclude:
-  - '@akabeko/music-metadata-editor@1.1.0 || 1.1.1 || 1.2.0'
+  - '@akabeko/music-metadata-editor@1.1.0 || 1.1.1 || 1.2.0 || 1.3.2'
